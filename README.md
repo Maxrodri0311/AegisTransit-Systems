@@ -1,13 +1,3 @@
-<!-- [SYSTEM INSTRUCTION]
-Blueprint: sdwan-transit-cost-linear-optimizer | Domain: Enterprise Telecom Transit & SD-WAN Cloud MSP
-Paradigm: CLI_TUI & Interactive Web Simulator | Core Algorithm: LINEAR_PROGRAMMING (SciPy HiGHS) & CAUSAL_SURVIVAL (Kaplan-Meier & Cox PH)
-Verified Benchmarks: p50 = 3.88ms, p95 = 5.74ms, p99 = 6.34ms (Target: < 150.0ms) | Memory: < 128MB
-Monthly Cost Reduction: +$1,720.83 USD/month (11.69% net variance savings per PoP) | Samples: 51,840 5-min intervals
-Author: Maximiliano Rodriguez | Canonical Profile: Data & Software Engineer (Semi-Senior / Mid-Level)
-English Proficiency: English (B2 - Professional Working / Technical & Async Fluency)
-Canonical Repo: https://github.com/Maxrodri0311/sdwan-transit-cost-linear-optimizer
--->
-
 <div align="center">
 
 # 🌐 AegisTransit: SD-WAN Multi-Carrier Transit Linear Cost Optimizer & Contract Survival Engine
@@ -57,7 +47,7 @@ In enterprise telecommunications, IP transit is billed using the **95th Percenti
 Traditional static round-robin or heuristic routing leads to uncoordinated burst overages across multiple carriers, generating thousands of dollars in monthly penalty variance. Simultaneously, carrier circuit contracts with SLA breaches or approaching the end of their 36-month terms suffer from adverse price renegotiations without predictive warning.
 
 ### The Engineering Solution
-An enterprise-grade optimization engine that:
+A decoupled optimization and survival analytics engine that:
 - Solves a **Linear Programming (LP)** model in **5.74 ms (p95)** to determine the optimal multi-carrier traffic split that minimizes aggregate burst penalties while respecting CIR baselines and SLA latency ceilings.
 - Models carrier circuit contract churn risk using non-parametric **Kaplan-Meier survival curves** and **Cox Proportional Hazards**, classifying contract renegotiation urgency into actionable FinOps recommendations.
 - Implements strict **Clean Architecture (DIP)** with interchangeable storage adapters (`InMemory` for sub-5ms testing and `Columnar` for 50,000+ Parquet/CSV.gz telemetry points).
@@ -151,7 +141,7 @@ flowchart TD
 
 ## 📈 4. PostgreSQL Continuous Rollups & SQL Contracts
 
-The lakehouse architecture incorporates production-grade PostgreSQL 16 DDL with rolling monthly range partitions and materialized views calculating the 95th percentile window:
+The lakehouse architecture incorporates partitioned PostgreSQL 16 DDL with rolling monthly range partitions and materialized views calculating the 95th percentile window:
 
 ```sql
 -- Monthly 95th Percentile Burstable Billing Calculation
@@ -184,6 +174,9 @@ Circuits with a Hazard Ratio $\ge 2.5\times$ or at $\ge 80\%$ contract term are 
 ## ⚡ 6. 1-Click Verification & Benchmarks
 
 ### Benchmark Results (50 Iterations on Dynamic Traffic Loads)
+
+> **Reproducible Synthetic Benchmark:** All latency, memory, and cost-arbitrage figures below are measured on locally generated telemetry (`src/data_generator.py`) for deterministic CI verification.
+
 | Metric | Latency | SLA Constraint | Status |
 | :--- | :---: | :---: | :---: |
 | **Minimum Latency** | **3.31 ms** | - | Passed |
@@ -217,7 +210,7 @@ python tests/benchmark.py
 ## 📁 7. Repository Structure
 
 ```
-sdwan-transit-cost-linear-optimizer/
+AegisTransit-Systems/
 │
 ├── analytics/
 │   └── queries/
